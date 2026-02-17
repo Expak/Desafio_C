@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Desafio_C/Desafio_C.csproj" />
+  <Project Path="Models/Models.csproj" Id="81d7b699-0b1e-4739-a34f-f06ec4e3c7b5" />
+  <Project Path="Repository/Repository.csproj" Id="f5967b4d-8b3f-467f-83b3-44447cba8f4a" />
+  <Project Path="Services/Services.csproj" Id="ff448409-b3f9-467e-b85f-a3e4daef1b1f" />
+  <Project Path="TestDesafioC/TestDesafioC.csproj" Id="69d17a60-0675-468f-bbe5-389a6b849012" />
+</Solution>
