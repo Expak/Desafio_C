@@ -8,7 +8,7 @@ namespace TestDesafioC
     [TestFixture]
     public class CalculoFreteTest
     {
-        private CalculoFrete calculoFrete;
+        private PacoteService calculoFrete;
         private PacoteRepository pacoteRepository;
         private Pacote pacote;
 
@@ -18,7 +18,7 @@ namespace TestDesafioC
 
             pacoteRepository = new PacoteRepository();
             pacote = new Pacote();
-            calculoFrete = new CalculoFrete(pacoteRepository);
+            calculoFrete = new PacoteService(pacoteRepository);
         }
 
         [Test]
@@ -40,7 +40,7 @@ namespace TestDesafioC
         {
             calculoFrete.CadastraPacote(2, 1, 20);
             calculoFrete.GerenciaStatus(2, 2);
-            var statusPacote = calculoFrete.GerenciaPacote(2).Status;
+            var statusPacote = ((int)calculoFrete.GerenciaPacote(2).Status);
             var statusEsperada = 2;
 
             Assert.That(statusEsperada, Is.EqualTo(statusPacote));

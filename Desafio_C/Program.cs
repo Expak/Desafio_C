@@ -6,7 +6,7 @@ using System.Drawing;
 class Program
 {
     private PacoteRepository pacoteRepository;
-    private CalculoFrete calculoFrete;
+    private PacoteService calculoFrete;
     private int id = 0;
 
     static void Main()
@@ -17,7 +17,7 @@ class Program
     public Program()
     {
         pacoteRepository = new PacoteRepository();
-        calculoFrete = new CalculoFrete(pacoteRepository);
+        calculoFrete = new PacoteService(pacoteRepository);
     }
     public void Executar()
     {

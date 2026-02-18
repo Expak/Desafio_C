@@ -1,5 +1,4 @@
-﻿using System.Security.Cryptography.X509Certificates;
-
+﻿
 namespace Models
 {
     public class Pacote
@@ -7,8 +6,8 @@ namespace Models
 
         public int ID;
         public decimal Peso;
-        public int TipoServico;
-        public int Status;
+        public TipoService TipoServico;
+        public StatusEnum Status;
         public decimal ValorFrete;
     }
 }

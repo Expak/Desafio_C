@@ -5,47 +5,36 @@ using System.Text;
 
 namespace Services
 {
-    public class CalculoFrete
+    public class PacoteService
     {
         private PacoteRepository pacoteRepository;
 
-        public CalculoFrete(PacoteRepository pacoteRepository)
+        public PacoteService(PacoteRepository pacoteRepository)
         {
             this.pacoteRepository = pacoteRepository;
         }
 
-        public void CadastraPacote(int id,int tipoService, decimal peso)
+        public void CadastraPacote(int id, int tipoService, decimal peso)
         {
             var pacote = new Pacote()
             {
                 ID = id,
-                TipoServico = tipoService,
+                TipoServico = (TipoService)tipoService,
                 Peso = peso,
-                Status = 1,
-                ValorFrete = Frete(tipoService, peso)
+                Status = (StatusEnum)1,
+                ValorFrete = Frete((TipoService)tipoService, peso)
             };
 
             pacoteRepository.AdicionarPacotes(pacote);
 
         }
 
-        public decimal Frete(int tipoService, decimal peso)
+        public decimal Frete(TipoService tipoService, decimal peso)
         {
 
-            decimal valor;
-            if (peso > 30 & tipoService == 2)
-            {
-                throw new ArgumentException("Peso execede o maximo do modelo Express");
-            }
+            var servico = FactoryPacote.Build(tipoService);
 
-            if (tipoService == 1)
-            {
-                valor = 10 + 2 * peso;
-            }
-            else
-            {
-                valor = 25 + 5 * peso;
-            }
+            decimal valor = servico.CalcularFrete(peso);
 
             return valor;
         }
@@ -72,20 +61,16 @@ namespace Services
 
             var builder = new StringBuilder();
 
-            decimal totalFrete = 0;
-
             foreach (var pacote in pacotes)
             {
 
-                var linha = $"Identificação Pacote: {pacote.ID}; Valor Frete: R$ {pacote.ValorFrete}; Status: {pacoteRepository.statusReal(pacote.Status)} ";
+                var linha = $"Identificação Pacote: {pacote.ID}; Valor Frete: R$ {pacote.ValorFrete}; Status: {pacote.Status.GetDescription()} ";
 
                 builder.AppendLine(linha);
 
-                totalFrete = totalFrete + pacote.ValorFrete;
-
             }
 
-            builder.AppendLine("Total Frente: R$" + totalFrete);
+            builder.AppendLine("Total Frete: R$" + pacoteRepository.CalculaTotalFrete());
 
             return builder.ToString();
 

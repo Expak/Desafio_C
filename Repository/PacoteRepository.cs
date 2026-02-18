@@ -25,8 +25,8 @@ namespace Repository
             if (pacote == null)
                 throw new Exception("Pacote não encontrado.");
 
-            if (pacote.Status < status)
-                pacote.Status = status;
+            if (pacote.Status < (StatusEnum)status)
+                pacote.Status = (StatusEnum)status;
         }
         public List<Pacote> ConsultaPacotes()
         {
@@ -46,7 +46,7 @@ namespace Repository
         {
             return pacotes.Count;
         }
-        public string statusReal(int status)
+        public string StatusReal(int status)
         {
             switch (status)
             {
@@ -59,6 +59,11 @@ namespace Repository
                 default:
                     return "Opção inválida!";
             }
+        }
+
+        public decimal CalculaTotalFrete()
+        {
+            return pacotes.Sum(p => p.ValorFrete);
         }
 
     }
